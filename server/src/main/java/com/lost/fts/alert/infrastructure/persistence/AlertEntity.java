@@ -106,6 +106,9 @@ public class AlertEntity {
     @Column(name = "rowversion", nullable = false)
     private Long rowVersion;
 
+    @Column(name = "sla_breached_at")
+    private Instant slaBreachedAt;
+
     protected AlertEntity() {
         // Required by JPA
     }
@@ -290,6 +293,31 @@ public class AlertEntity {
         return isBlank(value) ? null : value.trim();
     }
 
+    public void markSlaBreached(Instant breachedAt) {
+
+    if (breachedAt == null) {
+        throw new IllegalArgumentException("Breach time is required");
+    }
+
+    if (slaDueAt == null || breachedAt.isBefore(slaDueAt)) {
+        throw new IllegalStateException(
+                "Alert has not reached its SLA deadline"
+        );
+    }
+
+    if (status == AlertStatus.RESOLVED
+            || status == AlertStatus.FALSEPOSITIVE
+            || status == AlertStatus.CLOSED) {
+        throw new IllegalStateException(
+                "A completed alert cannot be marked as SLA breached"
+        );
+    }
+
+    if (slaBreachedAt == null) {
+        this.slaBreachedAt = breachedAt;
+    }
+}
+
     @PrePersist
     protected void onCreate() {
         Instant now = Instant.now();
@@ -470,6 +498,8 @@ public class AlertEntity {
         this.rowVersion = rowVersion;
     }
 
-    
+    public Instant getSlaBreachedAt() {
+        return slaBreachedAt;
+    }
 
 }
