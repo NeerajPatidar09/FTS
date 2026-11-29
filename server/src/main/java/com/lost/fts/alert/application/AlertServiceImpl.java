@@ -16,39 +16,38 @@ import com.lost.fts.rulemanagement.infrastructure.persistence.RuleDomain;
 public class AlertServiceImpl implements AlertService {
 
     private final AlertRepository alertRepository;
+    private final AlertOutboxEventPublisher outboxEventPublisher;
 
-    public AlertServiceImpl(AlertRepository alertRepository) {
+    public AlertServiceImpl(AlertRepository alertRepository, AlertOutboxEventPublisher outboxEventPublisher) {
         this.alertRepository = alertRepository;
+        this.outboxEventPublisher = outboxEventPublisher;
     }
 
     @Override
     @Transactional
-    public AlertEntity createAlert( RiskAssessmentEntity assessment, String correlationKey, String deduplicationKey,
+    public AlertEntity createAlert(RiskAssessmentEntity assessment, String correlationKey, String deduplicationKey,
             RuleDomain domain, AlertSeverity severity, String title, String description,
-            String createdBy, Instant slaDueAt
-    ) {
+            String createdBy, Instant slaDueAt) {
         if (assessment == null) {
             throw new IllegalArgumentException(
-                    "Risk assessment is required"
-            );
+                    "Risk assessment is required");
         }
 
         if (deduplicationKey == null || deduplicationKey.isBlank()) {
             throw new IllegalArgumentException(
-                    "Deduplication key is required"
-            );
+                    "Deduplication key is required");
         }
 
         if (alertRepository.existsByDeduplicationKey(deduplicationKey)) {
             return alertRepository.findByDeduplicationKey(deduplicationKey)
                     .orElseThrow(() -> new IllegalStateException(
-                            "Alert exists but could not be retrieved"
-                    ));
+                            "Alert exists but could not be retrieved"));
         }
 
-        AlertEntity alert = new AlertEntity( UUID.randomUUID().toString(), assessment, correlationKey, deduplicationKey, domain, severity, title, description, createdBy, slaDueAt
-        );
-
-        return alertRepository.save(alert);
+        AlertEntity alert = new AlertEntity(UUID.randomUUID().toString(), assessment, correlationKey, deduplicationKey,
+                domain, severity, title, description, createdBy, slaDueAt);
+        AlertEntity savedAlert = alertRepository.save(alert);
+        outboxEventPublisher.publishCreated(savedAlert);
+        return savedAlert;
     }
 }
