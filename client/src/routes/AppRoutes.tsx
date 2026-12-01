@@ -1,4 +1,3 @@
-
 import {
   Navigate,
   Route,
@@ -24,7 +23,9 @@ import DepartmentFormPage from "../features/department/pages/DepartmentFormPage"
 import MenuListPage from "../features/menu/pages/MenuListPage";
 import CreateMenuPage from "../features/menu/pages/CreateMenuPage";
 import RoleMenuAssignmentPage from "../features/menu/pages/RoleMenuAssignmentPage";
-import AccountListPage from "../features/account/pages/AccountListPage";
+import AccountListPage from "../features/account/pages/AccountListPage"
+import CustomerAccountPage from "../features/account/pages/AccountCreatePage";
+import AlertDashboardPage from "../features/alerts/pages/AlertDashboardPage";
 
 export default function AppRoutes() {
 
@@ -217,6 +218,16 @@ export default function AppRoutes() {
               element={<AccountListPage />}
             /></Route>
 
+          {/* Create Account */}
+
+          <Route element={
+            <PermissionRoute permissions={["ACCOUNT_CREATE"]} />
+          }>
+            <Route
+              path="/accounts/create"
+              element={<CustomerAccountPage />}
+            />
+          </Route>
           {/* Menu Management */}
 
           <Route element={
@@ -240,9 +251,13 @@ export default function AppRoutes() {
             path="/menus/roles/assign"
             element={<RoleMenuAssignmentPage />}
           />
+          <Route
+        path="/alerts/dashboard"
+        element={<AlertDashboardPage />}
+      />
         </Route>
 
-
+          
 
       </Route>
 
@@ -252,6 +267,7 @@ export default function AppRoutes() {
         path="*"
         element={<Navigate to="/dashboard" replace />}
       />
+      
 
     </Routes>
 

@@ -21,6 +21,10 @@ The platform is intended for banks, financial institutions, compliance teams, ri
 
 ![FTS Login Page](docs/screenshots/login-page.png)
 
+### Dashboard Page
+
+![FTS Dashboard Page](docs/screenshots/dashboard.png)
+
 ## Installation
 
 Follow these steps to set up the FTS project locally.

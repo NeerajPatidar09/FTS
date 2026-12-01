@@ -7,7 +7,7 @@
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  color: #20232a;
+  color: var(--text-primary);
 }
 
 /* Page Header */
@@ -23,13 +23,13 @@
 .role-page-title h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #20232a;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .role-page-title p {
   font-size: 13px;
-  color: #858b98;
+  color: var(--text-muted);
   margin-top: 8px;
 }
 
@@ -39,10 +39,10 @@
   justify-content: center;
   gap: 9px;
   padding: 11px 17px;
-  background: #fff;
-  border: 1px solid #e5e8ee;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: 9px;
-  color: #454b56;
+  color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -51,7 +51,7 @@
 }
 
 .role-refresh-btn:hover {
-  background: #f4f7fb;
+  background: var(--surface-hover);
   border-color: #b8c9e0;
 }
 
@@ -70,10 +70,10 @@
   height: 43px;
   padding: 0 13px;
   margin-bottom: 20px;
-  background: #fff;
-  border: 1px solid #e5e8ee;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: 9px;
-  color: #858b98;
+  color: var(--text-muted);
   transition: 0.2s;
 }
 
@@ -88,12 +88,12 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #303642;
+  color: var(--text-primary);
   font-size: 13px;
 }
 
 .role-search-container input::placeholder {
-  color: #a0a6b1;
+  color: var(--text-subtle);
 }
 
 /* Role Table Container */
@@ -101,8 +101,8 @@
 .role-table-container {
   width: 100%;
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #e7eaf0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 13px;
 }
 
@@ -116,18 +116,18 @@
 /* Table Header */
 
 .role-table thead {
-  background: #f8f9fb;
+  background: var(--surface-secondary);
 }
 
 .role-table th {
   padding: 16px 20px;
-  color: #737b89;
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   white-space: nowrap;
-  border-bottom: 1px solid #e9ebef;
+  border-bottom: 1px solid var(--border);
 }
 
 /* Table Body */
@@ -135,8 +135,8 @@
 .role-table td {
   padding: 17px 20px;
   font-size: 13px;
-  color: #525a68;
-  border-bottom: 1px solid #f0f1f4;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 
@@ -145,7 +145,7 @@
 }
 
 .role-table tbody tr:hover {
-  background: #f9fbfe;
+  background: var(--surface-hover);
 }
 
 .role-table tbody tr:last-child td {
@@ -180,13 +180,13 @@
 }
 
 .role-name-info strong {
-  color: #252a34;
+  color: var(--text-primary);
   font-size: 13px;
   font-weight: 600;
 }
 
 .role-name-info span {
-  color: #9ba1ac;
+  color: var(--text-subtle);
   font-size: 10px;
 }
 
@@ -195,8 +195,8 @@
 .role-code {
   display: inline-block;
   padding: 6px 9px;
-  background: #f2f4f7;
-  color: #555e6c;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
   border-radius: 6px;
   font-size: 11px;
   font-weight: 600;
@@ -260,7 +260,7 @@
 .role-message {
   padding: 50px 20px;
   text-align: center;
-  color: #858b98;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -271,7 +271,7 @@
 .role-empty {
   padding: 45px 20px;
   text-align: center;
-  color: #858b98;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -282,8 +282,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px 20px;
-  border-top: 1px solid #e9ebef;
-  color: #858b98;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -348,7 +348,7 @@
   justify-content: center;
   gap: 8px;
   padding: 11px 18px;
-  background: #17191f;
+  background: var(--text-primary);
   color: #fff;
   border: 1px solid #17191f;
   border-radius: 9px;
@@ -407,7 +407,7 @@
   max-width: 520px;
   max-height: 90vh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--surface);
   border-radius: 15px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   animation: role-modal-enter 0.2s ease;
@@ -432,19 +432,19 @@
   align-items: flex-start;
   justify-content: space-between;
   padding: 23px 25px;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--border);
 }
 
 .role-modal-header h2 {
   font-size: 19px;
-  color: #20232a;
+  color: var(--text-primary);
   font-weight: 700;
 }
 
 .role-modal-header p {
   margin-top: 6px;
   font-size: 12px;
-  color: #858b98;
+  color: var(--text-muted);
 }
 
 .role-modal-close {
@@ -452,10 +452,10 @@
   height: 34px;
   display: grid;
   place-items: center;
-  background: #f4f5f7;
+  background: var(--surface-secondary);
   border: none;
   border-radius: 8px;
-  color: #555d6b;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
@@ -482,7 +482,7 @@
 
 .role-form-group label {
   font-size: 12px;
-  color: #343943;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -494,11 +494,11 @@
 .role-form-group textarea {
   width: 100%;
   padding: 12px 13px;
-  border: 1px solid #e2e6ec;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   outline: none;
-  color: #303642;
-  background: #fff;
+  color: var(--text-primary);
+  background: var(--surface);
   font-size: 13px;
   font-family: inherit;
   transition: 0.2s;
@@ -513,7 +513,7 @@
 
 .role-form-group input::placeholder,
 .role-form-group textarea::placeholder {
-  color: #a0a6b1;
+  color: var(--text-subtle);
 }
 
 .role-form-group textarea {
@@ -523,7 +523,7 @@
 
 .role-form-group small {
   font-size: 10px;
-  color: #9298a4;
+  color: var(--text-muted);
 }
 
 /* Form error */
@@ -546,8 +546,8 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 17px 25px;
-  background: #fafbfc;
-  border-top: 1px solid #edf0f3;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border);
 }
 
 .role-cancel-btn,
@@ -561,17 +561,17 @@
 }
 
 .role-cancel-btn {
-  background: #fff;
-  color: #555d6b;
-  border: 1px solid #e2e6ec;
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
 }
 
 .role-cancel-btn:hover {
-  background: #f1f2f4;
+  background: var(--surface-hover);
 }
 
 .role-submit-btn {
-  background: #17191f;
+  background: var(--text-primary);
   color: #fff;
   border: 1px solid #17191f;
 }
@@ -625,13 +625,13 @@
 
 .permission-selector-header strong {
   font-size: 13px;
-  color: #252a34;
+  color: var(--text-primary);
 }
 
 .permission-selector-header p {
   margin-top: 5px;
   font-size: 11px;
-  color: #9298a4;
+  color: var(--text-muted);
 }
 
 .permission-select-all,
@@ -661,7 +661,7 @@
 }
 
 .permission-group {
-  border: 1px solid #e9ebef;
+  border: 1px solid var(--border);
   border-radius: 9px;
   overflow: hidden;
 }
@@ -671,14 +671,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  background: #f8f9fb;
-  border-bottom: 1px solid #e9ebef;
+  background: var(--surface-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .permission-group-header h4 {
   font-size: 12px;
   font-weight: 700;
-  color: #343943;
+  color: var(--text-primary);
 }
 
 .permission-options {
@@ -693,7 +693,7 @@
   align-items: center;
   gap: 9px;
   padding: 11px;
-  border: 1px solid #edf0f3;
+  border: 1px solid var(--border);
   border-radius: 7px;
   cursor: pointer;
   transition: 0.2s;
@@ -701,7 +701,7 @@
 }
 
 .permission-option:hover {
-  background: #f8fbff;
+  background: var(--surface-hover);
   border-color: #c7d9f2;
 }
 
@@ -718,7 +718,7 @@
 
 .permission-checkbox {
   display: flex;
-  color: #a0a6b1;
+  color: var(--text-subtle);
   flex-shrink: 0;
 }
 
@@ -735,12 +735,12 @@
 
 .permission-option-info strong {
   font-size: 11px;
-  color: #343943;
+  color: var(--text-primary);
 }
 
 .permission-option-info small {
   font-size: 9px;
-  color: #9298a4;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -763,7 +763,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
   border-radius: 15px;
   box-shadow: 0 20px 60px rgba(0,0,0,.2);
 }
@@ -775,7 +775,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--border);
 }
 
 .role-permission-heading {
@@ -797,12 +797,12 @@
 .role-permission-header h2 {
   font-size: 17px;
   font-weight: 700;
-  color: #252a34;
+  color: var(--text-primary);
 }
 
 .role-permission-header p {
   margin-top: 5px;
-  color: #858b98;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -813,13 +813,13 @@
   align-items: center;
   gap: 15px;
   padding: 13px 24px;
-  background: #f8f9fb;
-  border-bottom: 1px solid #edf0f3;
+  background: var(--surface-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .role-permission-summary div {
   flex: 1;
-  color: #777f8c;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -830,10 +830,10 @@
 
 .role-permission-summary button {
   padding: 7px 10px;
-  border: 1px solid #e2e6ec;
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
-  background: #fff;
-  color: #555d6b;
+  background: var(--surface);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -853,9 +853,9 @@
   margin: 16px 24px;
   padding: 0 12px;
   height: 40px;
-  border: 1px solid #e2e6ec;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  color: #858b98;
+  color: var(--text-muted);
 }
 
 .role-permission-search:focus-within {
@@ -869,7 +869,7 @@
   outline: none;
   background: transparent;
   font-size: 12px;
-  color: #303642;
+  color: var(--text-primary);
 }
 
 /* Permission list */
@@ -883,7 +883,7 @@
 
 .role-permission-group {
   margin-bottom: 18px;
-  border: 1px solid #e9ecf1;
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -893,12 +893,12 @@
   justify-content: space-between;
   align-items: center;
   padding: 13px 15px;
-  background: #f8f9fb;
-  border-bottom: 1px solid #e9ecf1;
+  background: var(--surface-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .role-permission-group-header h3 {
-  color: #343943;
+  color: var(--text-primary);
   font-size: 12px;
   font-weight: 700;
 }
@@ -925,13 +925,13 @@
   gap: 10px;
   min-width: 0;
   padding: 13px 14px;
-  border-bottom: 1px solid #f0f1f4;
+  border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background .2s;
 }
 
 .role-permission-option:hover {
-  background: #f8faff;
+  background: var(--surface-hover);
 }
 
 .role-permission-option input {
@@ -943,7 +943,7 @@
 .role-custom-checkbox {
   display: flex;
   flex-shrink: 0;
-  color: #a0a6b1;
+  color: var(--text-subtle);
 }
 
 .role-permission-option input:checked + .role-custom-checkbox {
@@ -963,13 +963,13 @@
 }
 
 .role-permission-option-info strong {
-  color: #343943;
+  color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
 }
 
 .role-permission-option-info small {
-  color: #9298a4;
+  color: var(--text-muted);
   font-size: 9px;
   overflow-wrap: anywhere;
 }
@@ -993,7 +993,7 @@
   justify-content: center;
   gap: 12px;
   padding: 50px;
-  color: #858b98;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -1004,8 +1004,8 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 17px 24px;
-  background: #fafbfc;
-  border-top: 1px solid #edf0f3;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border);
 }
 
 /* Responsive */
@@ -1052,7 +1052,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
   border-radius: 15px;
   box-shadow: 0 20px 60px rgba(0,0,0,.2);
 }
@@ -1090,13 +1090,13 @@
 }
 
 .role-create-permission-heading h3 {
-  color: #252a34;
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
 }
 
 .role-create-permission-heading p {
-  color: #9298a4;
+  color: var(--text-muted);
   font-size: 11px;
   margin-top: 5px;
 }
@@ -1176,9 +1176,72 @@
 .role-inactive-label {
   display: inline-flex;
   padding: 7px 11px;
-  background: #f0f1f3;
-  color: #737b89;
+  background: var(--surface-secondary);
+  color: var(--text-muted);
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
+}
+
+/* Dark theme refinements for semantic role and permission states */
+[data-theme="dark"] .role-icon,
+[data-theme="dark"] .role-permission-count,
+[data-theme="dark"] .permission-selected-count,
+[data-theme="dark"] .role-permission-heading-icon,
+[data-theme="dark"] .role-create-permission-heading > span {
+  background: #253650;
+  color: #8bbaff;
+}
+
+[data-theme="dark"] .role-status.active,
+[data-theme="dark"] .role-success-message {
+  background: #20392e;
+  color: #75d6a2;
+  border-color: #315b45;
+}
+
+[data-theme="dark"] .role-status.inactive,
+[data-theme="dark"] .role-error,
+[data-theme="dark"] .role-form-error,
+[data-theme="dark"] .role-deactivate-btn {
+  background: #40282d;
+  color: #ff9292;
+  border-color: #654047;
+}
+
+[data-theme="dark"] .role-permission-option:hover,
+[data-theme="dark"] .permission-option:hover {
+  background: var(--surface-hover);
+}
+
+[data-theme="dark"] .role-permission-option input:checked + .role-custom-checkbox,
+[data-theme="dark"] .permission-option.selected .permission-checkbox {
+  color: #8bbaff;
+}
+
+[data-theme="dark"] .permission-option.selected {
+  background: #253650;
+  border-color: #45658d;
+}
+
+[data-theme="dark"] .role-deactivate-btn:hover {
+  background: #523139;
+}
+
+[data-theme="dark"] .role-refresh-btn:hover,
+[data-theme="dark"] .role-modal-close:hover,
+[data-theme="dark"] .role-permission-summary button:hover {
+  background: var(--surface-hover);
+}
+
+[data-theme="dark"] .role-create-btn,
+[data-theme="dark"] .role-submit-btn {
+  background: var(--text-primary);
+  color: var(--surface);
+  border-color: var(--text-primary);
+}
+
+[data-theme="dark"] .role-create-btn:hover,
+[data-theme="dark"] .role-submit-btn:hover {
+  opacity: 0.85;
 }

@@ -10,9 +10,7 @@ import com.lost.fts.security.userdetails.CustomUserDetailsService;
 import com.lost.fts.security.token.infrastructure.persistence.*;
 import com.lost.fts.user.infrastructure.persistence.User;
 import com.lost.fts.user.infrastructure.persistence.UserRepository;
-
 import jakarta.servlet.http.HttpServletRequest;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -35,17 +33,17 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     private final SecureRandom secureRandom = new SecureRandom();
 
-    @Value("${app.jwt.refresh-token-expiration}")
+    @Value("${app.jwt.refreshTokenExpiration}")
     private long refreshExpiration;
 
-    @Value("${app.jwt.access-token-expiration}")
+    @Value("${app.jwt.accessTokenExpiration}")
     private long accessExpiration;
 
     public RefreshTokenServiceImpl(
             RefreshTokenRepository refreshTokenRepository,
             UserRepository userRepository,
             CustomUserDetailsService userDetailsService,
-            JwtService jwtService,DeviceService deviceService,SessionService sessionService ) {
+            JwtService jwtService, DeviceService deviceService, SessionService sessionService) {
         this.refreshTokenRepository = refreshTokenRepository;
         this.userRepository = userRepository;
         this.userDetailsService = userDetailsService;
@@ -56,7 +54,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     @Override
     @Transactional
-    public String createRefreshToken(Long userId,UserSession session) {
+    public String createRefreshToken(Long userId, UserSession session) {
 
         String rawToken = generateSecureToken();
 
@@ -120,7 +118,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
         UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
         UserDevice device = deviceService.getOrCreateDevice(user, httpRequest);
-        UserSession session = sessionService.createSession(user,device, httpRequest);
+        UserSession session = sessionService.createSession(user, device, httpRequest);
         String newAccessToken = jwtService.generateToken(userDetails, session.getSessionReference());
 
         return new RefreshTokenPair(

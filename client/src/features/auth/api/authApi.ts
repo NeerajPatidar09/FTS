@@ -12,3 +12,17 @@ export const loginApi = async (
 
   return response.data;
 };
+
+export interface RefreshTokenResponse {
+  accessToken: string;
+  tokenType: string;
+  expiresIn: number;
+}
+
+export const refreshTokenApi = async (): Promise<RefreshTokenResponse> => {
+  const response = await axiosInstance.post<RefreshTokenResponse>(
+    "/api/v1/auth/refresh"
+  );
+
+  return response.data;
+};

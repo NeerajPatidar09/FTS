@@ -1,4 +1,3 @@
-
 package com.lost.fts.alert.api;
 
 import org.springframework.data.domain.Page;

@@ -6,6 +6,7 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 
 import "./MainLayout.css";
+import "../../styles/global.css"
 
 export default function MainLayout() {
   const [collapsed, setCollapsed] = useState(false);
@@ -32,9 +33,8 @@ export default function MainLayout() {
       )}
 
       <div
-        className={`main-content ${
-          collapsed ? "sidebar-collapsed" : ""
-        }`}
+        className={`main-content ${collapsed ? "sidebar-collapsed" : ""
+          }`}
       >
 
         <Header
