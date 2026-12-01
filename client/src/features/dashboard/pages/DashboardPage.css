@@ -1,3 +1,4 @@
+/* Dashboard page */
 
 .dashboard-page {
   max-width: 1500px;
@@ -17,22 +18,22 @@
 .dashboard-welcome h1 {
   font-size: 25px;
   font-weight: 700;
-  color: #17191f;
+  color: var(--text-primary);
 }
 
 .dashboard-welcome p {
   margin-top: 8px;
   font-size: 13px;
-  color: #858b98;
+  color: var(--text-muted);
 }
 
 .dashboard-date {
-  background: white;
-  border: 1px solid #e9ebef;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 9px;
   padding: 11px 15px;
   font-size: 12px;
-  color: #626978;
+  color: var(--text-secondary);
 }
 
 /* Summary cards */
@@ -45,8 +46,8 @@
 }
 
 .stat-card {
-  background: #fff;
-  border: 1px solid #e9ebef;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 13px;
   padding: 22px;
   min-width: 0;
@@ -66,6 +67,8 @@
   display: grid;
   place-items: center;
 }
+
+/* Statistic icon colors */
 
 .stat-icon.blue {
   background: #eaf2ff;
@@ -87,24 +90,46 @@
   color: #8656c7;
 }
 
+/* Dark mode statistic icons */
+
+[data-theme="dark"] .stat-icon.blue {
+  background: #253650;
+  color: #8bbaff;
+}
+
+[data-theme="dark"] .stat-icon.orange {
+  background: #403326;
+  color: #ffc477;
+}
+
+[data-theme="dark"] .stat-icon.green {
+  background: #203a30;
+  color: #70dba2;
+}
+
+[data-theme="dark"] .stat-icon.purple {
+  background: #352a48;
+  color: #c6a2ff;
+}
+
 .stat-card h3 {
   margin-top: 22px;
   font-size: 26px;
   font-weight: 700;
-  color: #20232a;
+  color: var(--text-primary);
 }
 
 .stat-card p {
   margin-top: 7px;
   font-size: 12px;
-  color: #858b98;
+  color: var(--text-muted);
 }
 
 .stat-card small {
   display: block;
   margin-top: 15px;
   font-size: 10px;
-  color: #a0a5af;
+  color: var(--text-subtle);
 }
 
 /* Main dashboard grid */
@@ -116,8 +141,8 @@
 }
 
 .dashboard-panel {
-  background: #fff;
-  border: 1px solid #e9ebef;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 13px;
   padding: 22px;
   min-width: 0;
@@ -133,12 +158,12 @@
 
 .panel-header h3 {
   font-size: 15px;
-  color: #20232a;
+  color: var(--text-primary);
 }
 
 .panel-header span {
   font-size: 11px;
-  color: #9298a4;
+  color: var(--text-muted);
 }
 
 /* Activity area */
@@ -149,7 +174,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #9ba1ac;
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -177,7 +202,7 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 13px;
-  border-bottom: 1px solid #f0f1f4;
+  border-bottom: 1px solid var(--border);
 }
 
 .access-row:last-child {
@@ -186,12 +211,12 @@
 
 .access-row span {
   font-size: 12px;
-  color: #858b98;
+  color: var(--text-muted);
 }
 
 .access-row strong {
   font-size: 13px;
-  color: #242832;
+  color: var(--text-primary);
 }
 
 /* Quick access */
@@ -199,7 +224,7 @@
 .dashboard-section-title {
   font-size: 15px;
   margin: 25px 0 15px;
-  color: #20232a;
+  color: var(--text-primary);
 }
 
 .quick-access-grid {
@@ -209,21 +234,21 @@
 }
 
 .quick-access-item {
-  background: #fff;
-  border: 1px solid #e9ebef;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px;
   display: flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: #343943;
+  color: var(--text-primary);
   transition: 0.2s;
 }
 
 .quick-access-item:hover {
-  border-color: #a8c6ed;
-  background: #f8fbff;
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
 }
 
 .quick-access-item span {

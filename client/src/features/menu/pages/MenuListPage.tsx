@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  Search,
+} from "lucide-react";
+import {
   countActiveMenus,
   countMenus,
 } from "../utils/menuUtils";
@@ -10,6 +13,7 @@ import {
 } from "../api/menuApi";
 import type { Menu } from "../types/menu.types";
 import "./MenuPage.css";
+import "../../../styles/global.css"
 
 const filterMenuTree = (
   menus: Menu[],
@@ -220,9 +224,9 @@ export default function MenuListPage() {
           </div>
         )}
 
-        {/* Search and Status Filter */}
+        {/* Search and Status Filter
         <div className="menu-filters">
-
+          <Search size={18} />
           <input
             type="text"
             placeholder="Search menu name or code..."
@@ -239,7 +243,38 @@ export default function MenuListPage() {
             <option value="INACTIVE">Inactive</option>
           </select>
 
+        </div> */}
+
+        <div className="menu-toolbar">
+
+          <div className="menu-search">
+
+            <Search size={18} />
+
+            <input
+              type="text"
+              placeholder="Search Menu..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+          </div>
+
+          <select
+            className="menu-group-filter"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+
+            <option value="ALL">All Status</option>
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+
+          </select>
+
         </div>
+
+
 
         {/* Loading */}
         {loading ? (
@@ -316,9 +351,8 @@ export default function MenuListPage() {
 
                       <td>
                         <span
-                          className={`menu-status ${
-                            menu.active ? "active" : "inactive"
-                          }`}
+                          className={`menu-status ${menu.active ? "active" : "inactive"
+                            }`}
                         >
                           {menu.active ? "Active" : "Inactive"}
                         </span>

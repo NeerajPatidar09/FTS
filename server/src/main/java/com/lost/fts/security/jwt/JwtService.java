@@ -61,9 +61,6 @@
 //     }
 // }
 
-
-
-
 package com.lost.fts.security.jwt;
 
 import io.jsonwebtoken.Claims;
@@ -86,7 +83,7 @@ public class JwtService {
     @Value("${app.jwt.secret}")
     private String secret;
 
-    @Value("${app.jwt.access-token-expiration}")
+    @Value("${app.jwt.accessTokenExpiration}")
     private long expiration;
 
     private SecretKey getSigningKey() {
@@ -100,13 +97,11 @@ public class JwtService {
 
         if (sessionReference == null || sessionReference.isBlank()) {
             throw new IllegalArgumentException(
-                    "Session reference cannot be empty"
-            );
+                    "Session reference cannot be empty");
         }
 
         Date issuedAt = new Date();
-        Date expirationDate =
-                new Date(issuedAt.getTime() + expiration);
+        Date expirationDate = new Date(issuedAt.getTime() + expiration);
 
         return Jwts.builder()
                 .subject(userDetails.getUsername())
@@ -124,8 +119,7 @@ public class JwtService {
     public String extractSessionReference(String token) {
         return extractClaim(
                 token,
-                claims -> claims.get("sid", String.class)
-        );
+                claims -> claims.get("sid", String.class));
     }
 
     public Claims extractAllClaims(String token) {

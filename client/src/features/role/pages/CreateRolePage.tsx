@@ -6,7 +6,7 @@ import { createRole, getAllRoles, updateRolePermissions, } from "../api/roleApi"
 import type { CreateRoleRequest } from "../types/role.types";
 import RolePermissionSelector from "../components/RolePermissionSelector";
 import "./CreateRolePage.css";
-import "../../../global.css";
+import "../../../styles/global.css";
 
 export default function CreateRolePage() {
 

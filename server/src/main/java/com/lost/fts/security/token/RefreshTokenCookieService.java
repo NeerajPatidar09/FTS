@@ -7,16 +7,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class RefreshTokenCookieService {
 
-    @Value("${app.jwt.refresh-cookie-name}")
+    @Value("${app.jwt.refreshCookieName}")
     private String cookieName;
 
-    @Value("${app.jwt.refresh-cookie-secure:true}")
+    @Value("${app.jwt.refreshCookieSecure:true}")
     private boolean secure;
 
-    @Value("${app.jwt.refresh-cookie-same-site:Strict}")
+    @Value("${aapp.jwt.refreshCookieSameSite:Strict}")
     private String sameSite;
 
-    @Value("${app.jwt.refresh-token-expiration}")
+    @Value("${app.jwt.refreshTokenExpiration}")
     private long refreshExpiration;
 
     public ResponseCookie createCookie(String token) {

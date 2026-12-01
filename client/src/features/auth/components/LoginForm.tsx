@@ -49,7 +49,7 @@ export default function LoginForm({
             placeholder="Enter your username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            autoComplete="username"
+            autoComplete="off"
             disabled={loading}
           />
         </div>
@@ -67,7 +67,7 @@ export default function LoginForm({
             placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
+            autoComplete="off"
             disabled={loading}
           />
 

@@ -66,7 +66,7 @@ public class AuthController {
                         HttpServletRequest httpRequest) {
                 LoginResult result = authenticationService.completeMfaLogin(request.challengeToken(), request.code(),
                                 httpRequest);
-                
+
                 return ResponseEntity.ok()
                                 .header(HttpHeaders.SET_COOKIE,
                                                 cookieService.createCookie(result.refreshToken()).toString())
@@ -77,6 +77,7 @@ public class AuthController {
         public ResponseEntity<?> refresh(@CookieValue(name = "refreshToken", required = false) String refreshToken,
                         HttpServletRequest httpRequest) {
                 RefreshTokenPair pair = refreshTokenService.rotateRefreshToken(refreshToken, httpRequest);
+                System.out.println("this is refresh ..... " + pair.expiresIn());
 
                 return ResponseEntity.ok()
                                 .header(HttpHeaders.SET_COOKIE,
