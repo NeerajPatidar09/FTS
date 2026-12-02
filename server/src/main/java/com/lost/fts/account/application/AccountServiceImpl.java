@@ -65,13 +65,13 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public AccountResponse getAccountByRef(String accountRef) {
+    public AccountResponse getAccountByRef(String id) {
 
         AccountEntity account = accountRepository
-                .findByAccountRef(accountRef.trim())
+                .findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
-                        "Account not found: " + accountRef));
+                        "Account not found: " + id));
 
         return toResponse(account);
     }

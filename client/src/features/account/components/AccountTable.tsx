@@ -37,7 +37,7 @@ export default function AccountTable({
 
 
                     <div className="account-name-info">
-                      <Link to={`/accounts/${encodeURIComponent(account.accountRef)}`}
+                      <Link to={`/accounts/${encodeURIComponent(account.id)}`}
                         className="account-name-link">
                         {account.accountRef}</Link>
                       <span>ID: {account.id}</span>

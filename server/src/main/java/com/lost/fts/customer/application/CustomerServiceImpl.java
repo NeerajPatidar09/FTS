@@ -1,13 +1,12 @@
 package com.lost.fts.customer.application;
 
-import java.util.List;
 import java.util.Locale;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
 import com.lost.fts.customer.api.request.CustomerCreateRequest;
 import com.lost.fts.customer.api.response.CustomerResponse;
 import com.lost.fts.customer.infrastructure.persistence.CustomerEntity;
@@ -78,27 +77,15 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public List<CustomerResponse> getAllCustomers() {
-
-        return customerRepository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<CustomerResponse> getAllCustomers(Pageable pageable) {
+        return customerRepository.findAll(pageable).map(this::toResponse);
     }
 
     private CustomerResponse toResponse(CustomerEntity customer) {
-
         return new CustomerResponse(
-                customer.getId(),
-                customer.getCustomerRef(),
-                customer.getFirstName(),
-                customer.getLastName(),
-                customer.getFullName(),
+                customer.getId(), customer.getCustomerRef(), customer.getFirstName(), customer.getLastName(), customer.getFullName(),
                 // maskingService.maskPan(encryptionService.decrypt(customer.getPanEncrypted())),
                 // maskingService.maskPhone(encryptionService.decrypt(customer.getPhoneEncrypted())),
-                maskingService.maskEmail(customer.getEmail()),
-                customer.getStatus(),
-                customer.getCreatedAt(),
-                customer.getUpdatedAt());
+                maskingService.maskEmail(customer.getEmail()), customer.getStatus(), customer.getCreatedAt(), customer.getUpdatedAt());
     }
 }

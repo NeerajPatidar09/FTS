@@ -10,17 +10,16 @@ public class Designation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "designation_code",
-            nullable = false, unique = true)
+    @Column(name = "designation_code", nullable = false, unique = true)
     private String designationCode;
 
-    @Column(name = "designation_name",
-            nullable = false, unique = true)
+    @Column(name = "designation_name", nullable = false, unique = true)
     private String designationName;
 
     private boolean active = true;
 
-    public Designation() {}
+    public Designation() {
+    }
 
     public Long getId() {
         return id;

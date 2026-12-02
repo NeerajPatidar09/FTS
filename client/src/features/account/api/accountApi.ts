@@ -33,12 +33,12 @@ export const createAccount = async (
 
 // GET ACCOUNT BY ACCOUNT REFERENCE
 export const getAccountByRef = async (
-  accountRef: string,
+  id: string,
   signal?: AbortSignal
 ): Promise<Account> => {
 
   const response = await axiosInstance.get<Account>(
-    `/api/v1/account/${encodeURIComponent(accountRef)}`,
+    `/api/v1/accounts/${encodeURIComponent(id)}`,
     { signal }
   );
 

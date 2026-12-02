@@ -6,13 +6,49 @@ import type {
 } from "../types/customer.types";
 
 // GET ALL CUSTOMERS
-export const getCustomers = async (
-  signal?: AbortSignal
-): Promise<Customer[]> => {
+// export const getCustomers = async (
+//   signal?: AbortSignal
+// ): Promise<Customer[]> => {
 
-  const response = await axiosInstance.get<Customer[]>(
+//   const response = await axiosInstance.get<Customer[]>(
+//     "/api/v1/customers",
+//     { signal }
+//   );
+
+//   return response.data;
+// };
+
+export interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  size: number;
+  number: number;
+  numberOfElements: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+}
+
+export const getCustomers = async (
+  page: number = 0,
+  size: number = 10,
+  sortBy: string = "id",
+  direction: "ASC" | "DESC" = "ASC",
+  signal?: AbortSignal
+): Promise<PageResponse<Customer>> => {
+
+  const response = await axiosInstance.get<PageResponse<Customer>>(
     "/api/v1/customers",
-    { signal }
+    {
+      params: {
+        page,
+        size,
+        sortBy,
+        direction,
+      },
+      signal,
+    }
   );
 
   return response.data;

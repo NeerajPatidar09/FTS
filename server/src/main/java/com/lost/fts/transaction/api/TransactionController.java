@@ -8,11 +8,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.lost.fts.transaction.api.dto.TransactionCreateRequest;
 import com.lost.fts.transaction.api.dto.TransactionResponse;
 import com.lost.fts.transaction.application.TransactionService;
-
 import jakarta.validation.Valid;
 
 @RestController
@@ -29,11 +27,9 @@ public class TransactionController {
     public ResponseEntity<TransactionResponse> ingestTransaction( @Valid @RequestBody TransactionCreateRequest request) {
 
         var result = transactionService.ingest(request);
-
         if (result.alreadyExisted()) {
             return ResponseEntity.ok(result.transaction());
         }
-
         return ResponseEntity.status(HttpStatus.CREATED).body(result.transaction());
     }
 

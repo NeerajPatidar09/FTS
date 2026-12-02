@@ -5,6 +5,10 @@ export interface Account {
   accountType: string;
   status: string;
   currency: string;
+  openedOn: string | null;
+  closedOn: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CreateAccountRequest {
