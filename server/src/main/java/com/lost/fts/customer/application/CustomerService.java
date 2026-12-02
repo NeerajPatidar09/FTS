@@ -2,11 +2,14 @@ package com.lost.fts.customer.application;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.lost.fts.customer.api.request.CustomerCreateRequest;
 import com.lost.fts.customer.api.response.CustomerResponse;
 
 public interface CustomerService {
     CustomerResponse createCustomer(CustomerCreateRequest request);
     CustomerResponse getCustomerByRef(String customerRef);
-    List<CustomerResponse> getAllCustomers();
+    Page<CustomerResponse> getAllCustomers(Pageable pageable);
 }

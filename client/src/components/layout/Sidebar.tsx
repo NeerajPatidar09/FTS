@@ -1,10 +1,8 @@
-
 import { useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
   X,
-  LogOut,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -24,7 +22,7 @@ export default function Sidebar({
   onNavigate,
 }: SidebarProps) {
 
-  const { auth, logout } = useAuth();
+  const { auth } = useAuth();
 
   const location = useLocation();
 
@@ -208,14 +206,7 @@ export default function Sidebar({
 
 
 
-          <button
-            className="sidebar-logout"
-            onClick={logout}
-          >
-
-            <LogOut size={18} />
-
-          </button>
+          
         </div>
 
       </div>

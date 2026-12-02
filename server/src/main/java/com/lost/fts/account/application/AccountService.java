@@ -8,7 +8,7 @@ import com.lost.fts.account.api.response.AccountResponse;
 public interface AccountService {
 
     AccountResponse createAccount(AccountCreateRequest request);
-    AccountResponse getAccountByRef(String accountRef);
+    AccountResponse getAccountByRef(String id);
     List<AccountResponse> getAccountsByCustomerRef(String customerRef);
     List<AccountResponse> getAllAccounts();
 }

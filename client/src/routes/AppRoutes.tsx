@@ -26,6 +26,10 @@ import RoleMenuAssignmentPage from "../features/menu/pages/RoleMenuAssignmentPag
 import AccountListPage from "../features/account/pages/AccountListPage"
 import CustomerAccountPage from "../features/account/pages/AccountCreatePage";
 import AlertDashboardPage from "../features/alerts/pages/AlertDashboardPage";
+import CreateEmployeePage from "../features/employee/pages/CreateEmployeePage";
+import EmployeeListPage from "../features/employee/pages/EmployeeListPage";
+import EmployeeDetailsPage from "../features/employee/pages/EmployeeDetailsPage";
+import AccountDetailsPage from "../features/account/pages/AccountDetailsPage";
 
 export default function AppRoutes() {
 
@@ -99,7 +103,12 @@ export default function AppRoutes() {
               path="/alerts"
               element={<div>Alert List – Coming Soon</div>}
             />
+            <Route
+              path="/alerts/dashboard"
+              element={<AlertDashboardPage />}
+            />
           </Route>
+
 
           {/* Investigation */}
 
@@ -146,7 +155,21 @@ export default function AppRoutes() {
           }>
             <Route
               path="/employees"
-              element={<div>Employee List – Coming Soon</div>}
+              element={<EmployeeListPage />}
+            />
+
+            <Route
+              path="/employees/:id"
+              element={<EmployeeDetailsPage />}
+            />
+
+          </Route>
+          <Route element={
+            <PermissionRoute permissions={["EMPLOYEE_CREATE"]} />
+          }>
+            <Route
+              path="/employees/create"
+              element={<CreateEmployeePage />}
             />
           </Route>
 
@@ -216,7 +239,12 @@ export default function AppRoutes() {
             <Route
               path="/accounts"
               element={<AccountListPage />}
-            /></Route>
+            />
+            <Route
+              path="/accounts/:id"
+              element={<AccountDetailsPage />}
+            />
+          </Route>
 
           {/* Create Account */}
 
@@ -251,13 +279,10 @@ export default function AppRoutes() {
             path="/menus/roles/assign"
             element={<RoleMenuAssignmentPage />}
           />
-          <Route
-        path="/alerts/dashboard"
-        element={<AlertDashboardPage />}
-      />
         </Route>
 
-          
+
+
 
       </Route>
 
@@ -267,7 +292,7 @@ export default function AppRoutes() {
         path="*"
         element={<Navigate to="/dashboard" replace />}
       />
-      
+
 
     </Routes>
 
