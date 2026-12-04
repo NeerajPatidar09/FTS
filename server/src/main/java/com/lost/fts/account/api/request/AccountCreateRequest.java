@@ -1,9 +1,7 @@
 package com.lost.fts.account.api.request;
 
 import java.time.LocalDate;
-
 import com.lost.fts.account.infrastructure.persistence.AccountType;
-
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
