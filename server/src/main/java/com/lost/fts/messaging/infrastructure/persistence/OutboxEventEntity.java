@@ -87,14 +87,7 @@ public class OutboxEventEntity {
         // Required by JPA
     }
 
-    public OutboxEventEntity(
-            String eventId,
-            String destinationTopic,
-            String aggregateType,
-            String aggregateId,
-            String eventType,
-            JsonNode payload,
-            Instant createdAt) {
+    public OutboxEventEntity(String eventId, String destinationTopic, String aggregateType, String aggregateId, String eventType, JsonNode payload, Instant createdAt) {
 
         if (isBlank(eventId)
                 || isBlank(destinationTopic)
@@ -367,4 +360,15 @@ public class OutboxEventEntity {
         this.rowVersion = rowVersion;
     }
 
+    @Override
+    public String toString() {
+        return "OutboxEventEntity [id=" + id + ", eventId=" + eventId + ", destinationTopic=" + destinationTopic
+                + ", aggregateType=" + aggregateType + ", aggregateId=" + aggregateId + ", eventType=" + eventType
+                + ", payload=" + payload + ", status=" + status + ", attempts=" + attempts + ", nextAttemptAt="
+                + nextAttemptAt + ", claimedBy=" + claimedBy + ", leaseUntil=" + leaseUntil + ", publishedAt="
+                + publishedAt + ", lastErrorCode=" + lastErrorCode + ", createdAt=" + createdAt + ", rowVersion="
+                + rowVersion + "]";
+    }
+
+    
 }

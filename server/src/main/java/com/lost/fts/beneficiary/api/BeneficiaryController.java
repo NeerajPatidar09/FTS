@@ -24,67 +24,45 @@ import jakarta.validation.Valid;
 @Validated
 public class BeneficiaryController {
 
-    private final BeneficiaryService beneficiaryService;
+        private final BeneficiaryService beneficiaryService;
 
-    public BeneficiaryController(BeneficiaryService beneficiaryService) {
-        this.beneficiaryService = beneficiaryService;
-    }
+        public BeneficiaryController(BeneficiaryService beneficiaryService) {
+                this.beneficiaryService = beneficiaryService;
+        }
 
-    @PostMapping
-    public ResponseEntity<BeneficiaryResponse> create(
-            @Valid @RequestBody BeneficiaryCreateRequest request) {
+        @PostMapping
+        public ResponseEntity<BeneficiaryResponse> create(@Valid @RequestBody BeneficiaryCreateRequest request) {
+                return ResponseEntity.status(HttpStatus.CREATED).body(beneficiaryService.create(request));
+        }
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(beneficiaryService.create(request));
-    }
+        @GetMapping("/{beneficiaryRef}")
+        public ResponseEntity<BeneficiaryResponse> getByReference(@PathVariable String beneficiaryRef) {
+                return ResponseEntity.ok(beneficiaryService.getByReference(beneficiaryRef));
+        }
 
-    @GetMapping("/{beneficiaryRef}")
-    public ResponseEntity<BeneficiaryResponse> getByReference(
-            @PathVariable String beneficiaryRef) {
+        @GetMapping
+        public ResponseEntity<Page<BeneficiarySummaryResponse>> getAll(
+                        @RequestParam(required = false) Long accountId,
+                        @RequestParam(required = false) String search,
+                        @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+                return ResponseEntity.ok(beneficiaryService.getAll(accountId, search, pageable));
+        }
 
-        return ResponseEntity.ok(
-                beneficiaryService.getByReference(beneficiaryRef));
-    }
+        @PutMapping("/{beneficiaryRef}")
+        public ResponseEntity<BeneficiaryResponse> update(@PathVariable String beneficiaryRef,
+                        @Valid @RequestBody BeneficiaryUpdateRequest request) {
+                return ResponseEntity.ok(beneficiaryService.update(beneficiaryRef, request));
+        }
 
-    @GetMapping
-    public ResponseEntity<Page<BeneficiarySummaryResponse>> getAll(
-            @RequestParam(required = false) Long accountId,
-            @RequestParam(required = false) String search,
-            @PageableDefault(
-                    size = 20,
-                    sort = "createdAt",
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable) {
+        @PatchMapping("/{beneficiaryRef}/status")
+        public ResponseEntity<BeneficiaryResponse> updateStatus(@PathVariable String beneficiaryRef,
+                        @Valid @RequestBody BeneficiaryStatusRequest request) {
+                return ResponseEntity.ok(beneficiaryService.updateStatus(beneficiaryRef, request));
+        }
 
-        return ResponseEntity.ok(
-                beneficiaryService.getAll(accountId, search, pageable));
-    }
-
-    @PutMapping("/{beneficiaryRef}")
-    public ResponseEntity<BeneficiaryResponse> update(
-            @PathVariable String beneficiaryRef,
-            @Valid @RequestBody BeneficiaryUpdateRequest request) {
-
-        return ResponseEntity.ok(
-                beneficiaryService.update(beneficiaryRef, request));
-    }
-
-    @PatchMapping("/{beneficiaryRef}/status")
-    public ResponseEntity<BeneficiaryResponse> updateStatus(
-            @PathVariable String beneficiaryRef,
-            @Valid @RequestBody BeneficiaryStatusRequest request) {
-
-        return ResponseEntity.ok(
-                beneficiaryService.updateStatus(beneficiaryRef, request));
-    }
-
-    @DeleteMapping("/{beneficiaryRef}")
-    public ResponseEntity<Void> delete(
-            @PathVariable String beneficiaryRef) {
-
-        beneficiaryService.delete(beneficiaryRef);
-
-        return ResponseEntity.noContent().build();
-    }
+        @DeleteMapping("/{beneficiaryRef}")
+        public ResponseEntity<Void> delete(@PathVariable String beneficiaryRef) {
+                beneficiaryService.delete(beneficiaryRef);
+                return ResponseEntity.noContent().build();
+        }
 }

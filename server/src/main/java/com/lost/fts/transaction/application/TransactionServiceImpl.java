@@ -2,12 +2,10 @@ package com.lost.fts.transaction.application;
 
 import java.time.Instant;
 import java.util.UUID;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
 import com.lost.fts.account.infrastructure.persistence.AccountEntity;
 import com.lost.fts.account.infrastructure.persistence.AccountRepository;
 import com.lost.fts.beneficiary.infrastructure.persistence.BeneficiaryEntity;
@@ -21,7 +19,6 @@ import com.lost.fts.transaction.api.dto.TransactionCreateResult;
 import com.lost.fts.transaction.api.dto.TransactionResponse;
 import com.lost.fts.transaction.infrastructure.persistence.TransactionEntity;
 import com.lost.fts.transaction.infrastructure.persistence.TransactionRepository;
-
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -29,7 +26,6 @@ import tools.jackson.databind.ObjectMapper;
 public class TransactionServiceImpl implements TransactionService {
 
     private static final String TRANSACTIONTOPIC = "fts.transaction.received.v1";
-
     private static final String EVENTTYPE = "TRANSACTIONRECEIVED";
 
     private final TransactionRepository transactionRepository;
@@ -66,10 +62,8 @@ public class TransactionServiceImpl implements TransactionService {
 
         if (externalRef != null) {
             var existing = transactionRepository.findBySourceSystemAndExternalTransactionRef(sourceSystem, externalRef);
-
             if (existing.isPresent()) {
                 TransactionEntity transaction = existing.get();
-
                 if (!matchesExisting(transaction, request)) {
                     throw new ResponseStatusException(HttpStatus.CONFLICT,
                             "External transaction reference was reused with different transaction data");
@@ -123,14 +117,10 @@ public class TransactionServiceImpl implements TransactionService {
         }
 
         String transactionRef = "TXN-" + UUID.randomUUID().toString().replace("-", "");
-
-        TransactionEntity transaction = new TransactionEntity(
-                transactionRef, sourceAccount, destinationAccount, beneficiary, customerDevice, sourceSystem,
-                externalRef,
-                request.transactionType(), request.channel(), request.amount(), request.currency(),
-                normalize(request.counterpartyReferenceToken()), normalize(request.counterpartyMasked()),
-                request.occurredAt());
-
+        TransactionEntity transaction = new TransactionEntity(transactionRef, sourceAccount, destinationAccount,
+                beneficiary, customerDevice, sourceSystem, externalRef, request.transactionType(), request.channel(),
+                request.amount(), request.currency(), normalize(request.counterpartyReferenceToken()),
+                normalize(request.counterpartyMasked()), request.occurredAt());
         TransactionEntity saved = transactionRepository.save(transaction);
 
         /*
@@ -138,30 +128,16 @@ public class TransactionServiceImpl implements TransactionService {
          * A separate publisher will send committed outbox events to Kafka.
          */
         String eventId = UUID.randomUUID().toString();
-        TransactionReceivedEvent event = new TransactionReceivedEvent(
-                eventId, EVENTTYPE, saved.getId(), saved.getTransactionRef(),
-                sourceAccount == null ? null : sourceAccount.getId(),
-                destinationAccount == null
-                        ? null
-                        : destinationAccount.getId(),
+        TransactionReceivedEvent event = new TransactionReceivedEvent(eventId, EVENTTYPE, saved.getId(),
+                saved.getTransactionRef(), sourceAccount == null ? null : sourceAccount.getId(),
+                destinationAccount == null ? null : destinationAccount.getId(),
                 saved.getAmount(), saved.getCurrency(), saved.getTransactionType(), saved.getChannel(),
                 saved.getOccurredAt());
         JsonNode payload = objectMapper.valueToTree(event);
-
-        OutboxEventEntity outboxEvent = new OutboxEventEntity(
-                eventId,
-                TRANSACTIONTOPIC,
-                "TRANSACTION",
-                saved.getTransactionRef(),
-                EVENTTYPE,
-                payload,
-                Instant.now());
-
+        OutboxEventEntity outboxEvent = new OutboxEventEntity(eventId, TRANSACTIONTOPIC, "TRANSACTION",
+                saved.getTransactionRef(), EVENTTYPE, payload, Instant.now());
         outboxEventRepository.save(outboxEvent);
-
-        return new TransactionCreateResult(
-                TransactionResponse.from(saved),
-                false);
+        return new TransactionCreateResult(TransactionResponse.from(saved), false);
     }
 
     @Override
@@ -191,9 +167,7 @@ public class TransactionServiceImpl implements TransactionService {
                 HttpStatus.NOT_FOUND, description + " not found"));
     }
 
-    private boolean matchesExisting(
-            TransactionEntity existing,
-            TransactionCreateRequest request) {
+    private boolean matchesExisting(TransactionEntity existing, TransactionCreateRequest request) {
 
         return same(existing.getSourceSystem(), request.sourceSystem())
                 && same(existing.getTransactionType(), request.transactionType())
@@ -201,24 +175,12 @@ public class TransactionServiceImpl implements TransactionService {
                 && existing.getAmount().compareTo(request.amount()) == 0
                 && same(existing.getCurrency(), request.currency())
                 && same(existing.getOccurredAt(), request.occurredAt())
-                && same(
-                        accountRef(existing.getSourceAccount()),
-                        normalize(request.sourceAccountRef()))
-                && same(
-                        accountRef(existing.getDestinationAccount()),
-                        normalize(request.destinationAccountRef()))
-                && same(
-                        beneficiaryRef(existing.getBeneficiary()),
-                        normalize(request.beneficiaryRef()))
-                && same(
-                        deviceAssociationId(existing.getCustomerDevice()),
-                        request.customerDeviceId())
-                && same(
-                        existing.getCounterpartyReferenceToken(),
-                        normalize(request.counterpartyReferenceToken()))
-                && same(
-                        existing.getCounterpartyMasked(),
-                        normalize(request.counterpartyMasked()));
+                && same(accountRef(existing.getSourceAccount()), normalize(request.sourceAccountRef()))
+                && same(accountRef(existing.getDestinationAccount()), normalize(request.destinationAccountRef()))
+                && same(beneficiaryRef(existing.getBeneficiary()), normalize(request.beneficiaryRef()))
+                && same(deviceAssociationId(existing.getCustomerDevice()), request.customerDeviceId())
+                && same(existing.getCounterpartyReferenceToken(), normalize(request.counterpartyReferenceToken()))
+                && same(existing.getCounterpartyMasked(), normalize(request.counterpartyMasked()));
     }
 
     private String accountRef(AccountEntity account) {

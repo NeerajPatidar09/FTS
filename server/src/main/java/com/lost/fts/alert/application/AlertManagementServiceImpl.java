@@ -49,36 +49,7 @@ public class AlertManagementServiceImpl
             String assignedTo,
             Pageable pageable) {
 
-        // Specification<AlertEntity> specification = Specification.where(null);
         Specification<AlertEntity> spec = (root, query, cb) -> cb.conjunction();
-
-        // if (status != null) {
-        // specification = specification.and(
-        // (root, query, cb) ->
-        // cb.equal(root.get("status"), status)
-        // );
-        // }
-
-        // if (severity != null) {
-        // specification = specification.and(
-        // (root, query, cb) ->
-        // cb.equal(root.get("severity"), severity)
-        // );
-        // }
-
-        // if (domain != null) {
-        // specification = specification.and(
-        // (root, query, cb) ->
-        // cb.equal(root.get("domain"), domain)
-        // );
-        // }
-
-        // if (assignedTo != null && !assignedTo.isBlank()) {
-        // specification = specification.and(
-        // (root, query, cb) ->
-        // cb.equal(root.get("assignedTo"), assignedTo.trim())
-        // );
-        // }
 
         if (status != null) {
             spec = spec.and((root, query, cb) -> cb.equal(root.get("status"), status));
