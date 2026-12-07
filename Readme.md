@@ -8,11 +8,11 @@ The platform is intended for banks, financial institutions, compliance teams, ri
 
 ## Tech Stack
 
-**Client:** React, TypeScript, Vite, React Router DOM,
-
+**Client:** React, TypeScript, Vite, React Router DOM
 **Server:** Java 17, Spring Boot, Maven
-
 **Database:** MySQL
+**Messaging:** Apache Kafka
+**DevOps:** Docker
 
 
 ## Screenshots
