@@ -14,14 +14,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.lost.fts.rulemanagement.api.request.RuleCreateRequest;
 import com.lost.fts.rulemanagement.api.request.RuleUpdateRequest;
 import com.lost.fts.rulemanagement.api.response.RuleResponse;
 import com.lost.fts.rulemanagement.application.RuleService;
 import com.lost.fts.rulemanagement.infrastructure.persistence.RuleDomain;
 import com.lost.fts.rulemanagement.infrastructure.persistence.RuleStatus;
-
 import jakarta.validation.Valid;
 
 @RestController
@@ -36,8 +34,7 @@ public class RuleController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public RuleResponse create(
-            @Valid @RequestBody RuleCreateRequest request) {
+    public RuleResponse create(@Valid @RequestBody RuleCreateRequest request) {
         return ruleService.create(request);
     }
 
@@ -63,9 +60,7 @@ public class RuleController {
     }
 
     @PutMapping("/{id}")
-    public RuleResponse update(
-            @PathVariable Long id,
-            @Valid @RequestBody RuleUpdateRequest request) {
+    public RuleResponse update(@PathVariable Long id, @Valid @RequestBody RuleUpdateRequest request) {
         return ruleService.update(id, request);
     }
 

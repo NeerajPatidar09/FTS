@@ -38,47 +38,19 @@ public class RuleVersionServiceImpl implements RuleVersionService {
     }
 
     @Override
-    public RuleVersionResponse create(
-            Long ruleId,
-            RuleVersionCreateRequest request) {
-
+    public RuleVersionResponse create(Long ruleId, RuleVersionCreateRequest request) {
         RuleEntity rule = findRule(ruleId);
-
         if (rule.getStatus() == RuleStatus.RETIRED) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Cannot create a version for a retired rule");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cannot create a version for a retired rule");
         }
-
-        if (request.conditionConfig() == null
-                || !request.conditionConfig().isObject()) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Condition configuration must be a JSON object");
+        if (request.conditionConfig() == null || !request.conditionConfig().isObject()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Condition configuration must be a JSON object");
         }
-
-        if (request.effectiveTo() != null
-                && !request.effectiveTo().isAfter(request.effectiveFrom())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Effective-to must be after effective-from");
+        if (request.effectiveTo() != null && !request.effectiveTo().isAfter(request.effectiveFrom())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Effective-to must be after effective-from");
         }
-
-        Integer nextVersion = versionRepository
-                .findTopByRuleIdOrderByVersionNumberDesc(ruleId)
-                .map(existing -> existing.getVersionNumber() + 1)
-                .orElse(1);
-
-        RuleVersionEntity version = new RuleVersionEntity(
-                rule,
-                nextVersion,
-                request.conditionConfig(),
-                request.riskPoints(),
-                request.severity(),
-                request.effectiveFrom(),
-                request.effectiveTo(),
-                currentActor());
-
+        Integer nextVersion = versionRepository.findTopByRuleIdOrderByVersionNumberDesc(ruleId).map(existing -> existing.getVersionNumber() + 1).orElse(1);
+        RuleVersionEntity version = new RuleVersionEntity(rule,nextVersion,request.conditionConfig(),request.riskPoints(),request.severity(),request.effectiveFrom(),request.effectiveTo(),currentActor());
         return mapper.toResponse(versionRepository.save(version));
     }
 
@@ -125,9 +97,7 @@ public class RuleVersionServiceImpl implements RuleVersionService {
         try {
             version.approve(currentActor(), Instant.now());
         } catch (IllegalStateException | IllegalArgumentException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    exception.getMessage());
+            throw new ResponseStatusException(HttpStatus.CONFLICT,exception.getMessage());
         }
 
         return mapper.toResponse(versionRepository.save(version));

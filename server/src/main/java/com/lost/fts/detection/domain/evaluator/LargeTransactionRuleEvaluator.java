@@ -12,8 +12,7 @@ public class LargeTransactionRuleEvaluator implements RuleEvaluator {
 
     private static final String RULECODE = "LARGETRANSACTION";
 
-    private static final BigDecimal THRESHOLD =
-            new BigDecimal("50000.00");
+    private static final BigDecimal THRESHOLD = new BigDecimal("50000.00");
 
     @Override
     public String ruleCode() {
@@ -21,25 +20,15 @@ public class LargeTransactionRuleEvaluator implements RuleEvaluator {
     }
 
     @Override
-    public RuleEvaluationResult evaluate(
-            RuleEvaluationContext context) {
-
+    public RuleEvaluationResult evaluate(RuleEvaluationContext context) {
+        System.out.println("Large Transaction alert we are tracking on it....... ");
         BigDecimal amount = context.transaction().getAmount();
-
         if (amount.compareTo(THRESHOLD) <= 0) {
             return RuleEvaluationResult.noMatch(RULECODE);
         }
 
         return new RuleEvaluationResult(
-                RULECODE,
-                true,
-                BigDecimal.valueOf(35),
-                "Transaction amount exceeds the configured threshold",
-                Map.of(
-                        "amount", amount,
-                        "threshold", THRESHOLD,
-                        "currency", context.transaction().getCurrency()
-                )
-        );
+                RULECODE, true, BigDecimal.valueOf(35), "Transaction amount exceeds the configured threshold",
+                Map.of("amount", amount, "threshold", THRESHOLD, "currency", context.transaction().getCurrency()));
     }
 }

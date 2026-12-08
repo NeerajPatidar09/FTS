@@ -60,6 +60,13 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.getAllCustomers(pageable));
     }
 
+
+    @PreAuthorize("hasAuthority('CUSTOMER_VIEW')")
+    @GetMapping("/lookup-by-mobile")
+    public ResponseEntity<CustomerResponse> getAllCustomers(@RequestParam String mobileNumber) {
+        return ResponseEntity.ok(customerService.getCustomerByMobileNumber(mobileNumber));
+    }
+
     // @PreAuthorize("hasAuthority('CUSTOMER_SENSITIVE_VIEW')")
     // @GetMapping("/{customerRef}/sensitive")
     // public ResponseEntity<CustomerSensitiveResponse> getSensitiveData(@PathVariable String customerRef) {

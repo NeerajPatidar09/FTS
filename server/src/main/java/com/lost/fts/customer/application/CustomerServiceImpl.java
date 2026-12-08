@@ -44,6 +44,7 @@ public class CustomerServiceImpl implements CustomerService {
 
         String firstName = request.firstName().trim();
         String lastName = request.lastName().trim();
+        String mobileNumber = request.mobileNumber().trim();
         String fullName = firstName + " " + lastName;
 
         if (fullName.length() > 40) {
@@ -58,6 +59,7 @@ public class CustomerServiceImpl implements CustomerService {
         customer.setLastName(lastName);
         customer.setFullName(fullName);
         customer.setEmail(email);
+        customer.setMobileNumber(mobileNumber);
 
         CustomerEntity savedCustomer = customerRepository.save(customer);
 
@@ -83,9 +85,18 @@ public class CustomerServiceImpl implements CustomerService {
 
     private CustomerResponse toResponse(CustomerEntity customer) {
         return new CustomerResponse(
-                customer.getId(), customer.getCustomerRef(), customer.getFirstName(), customer.getLastName(), customer.getFullName(),
+                customer.getId(), customer.getCustomerRef(), customer.getFirstName(), customer.getLastName(),
+                customer.getFullName(), customer.getMobileNumber(),
                 // maskingService.maskPan(encryptionService.decrypt(customer.getPanEncrypted())),
                 // maskingService.maskPhone(encryptionService.decrypt(customer.getPhoneEncrypted())),
-                maskingService.maskEmail(customer.getEmail()), customer.getStatus(), customer.getCreatedAt(), customer.getUpdatedAt());
+                maskingService.maskEmail(customer.getEmail()), customer.getStatus(), customer.getCreatedAt(),
+                customer.getUpdatedAt());
+    }
+
+    @Override
+    public CustomerResponse getCustomerByMobileNumber(String mobileNumber) {
+        CustomerEntity customer = customerRepository.findByMobileNumber(mobileNumber.trim()).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found: " + mobileNumber));
+        return toResponse(customer);
     }
 }

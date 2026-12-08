@@ -27,11 +27,8 @@ public class AlertNotificationConsumer {
     private final String consumerName;
 
     public AlertNotificationConsumer(
-            ProcessedEventRepository processedEventRepository,
-            AlertNotificationHandler notificationHandler,
-            ObjectMapper objectMapper,
-            @Value("${app.messaging.kafka.consumer-name:ALERT_NOTIFICATION_CONSUMER}")
-            String consumerName) {
+            ProcessedEventRepository processedEventRepository,AlertNotificationHandler notificationHandler,ObjectMapper objectMapper,
+            @Value("${app.messaging.kafka.consumer-name:ALERT_NOTIFICATION_CONSUMER}")String consumerName) {
 
         this.processedEventRepository = processedEventRepository;
         this.notificationHandler = notificationHandler;
@@ -39,45 +36,28 @@ public class AlertNotificationConsumer {
         this.consumerName = consumerName;
     }
 
-    @KafkaListener(
-            topics = "${app.messaging.kafka.topics.alert-events:alert-events}",
-            groupId = "${spring.kafka.consumer.group-id:fts-alert-notifications}"
-    )
+    @KafkaListener(topics = "${app.messaging.kafka.topics.alert-events:alert-events}",groupId = "${spring.kafka.consumer.group-id:fts-alert-notifications}")
     @Transactional
-    public void consume(ConsumerRecord<String, String> record)
-            throws Exception {
+    public void consume(ConsumerRecord<String, String> record)throws Exception {
 
         String eventId = record.key();
         String message = record.value();
 
-        if (eventId == null || eventId.isBlank()
-                || message == null || message.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Alert event ID and payload are required"
-            );
+        if (eventId == null || eventId.isBlank() || message == null || message.isBlank()) {
+            throw new IllegalArgumentException("Alert event ID and payload are required");
         }
 
         JsonNode payload = objectMapper.readTree(message);
-
         String eventType = payload.path("eventType").asText();
-
         if (eventType.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Alert event type is required"
-            );
+            throw new IllegalArgumentException("Alert event type is required");
         }
-
         String payloadHash = sha256(message);
-
-        var existing = processedEventRepository
-                .findByConsumerNameAndEventId(consumerName, eventId);
-
+        var existing = processedEventRepository.findByConsumerNameAndEventId(consumerName, eventId);
         if (existing.isPresent()) {
 
             if (!payloadHash.equals(existing.get().getPayloadHash())) {
-                throw new IllegalStateException(
-                        "Event ID was reused with a different payload"
-                );
+                throw new IllegalStateException("Event ID was reused with a different payload");
             }
 
             // Already processed successfully.
@@ -86,26 +66,12 @@ public class AlertNotificationConsumer {
 
         // Handler failure rolls back the ProcessedEvent insert.
         notificationHandler.handle(eventType, payload);
-
-        processedEventRepository.save(
-                new ProcessedEventEntity(
-                        consumerName,
-                        eventId,
-                        eventType,
-                        payloadHash,
-                        Instant.now()
-                )
-        );
+        processedEventRepository.save(new ProcessedEventEntity(consumerName,eventId,eventType,payloadHash,Instant.now()));
     }
 
     private String sha256(String value) throws Exception {
-
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
-
-        byte[] hash = digest.digest(
-                value.getBytes(StandardCharsets.UTF_8)
-        );
-
+        byte[] hash = digest.digest(value.getBytes(StandardCharsets.UTF_8));
         return HexFormat.of().formatHex(hash);
     }
 }

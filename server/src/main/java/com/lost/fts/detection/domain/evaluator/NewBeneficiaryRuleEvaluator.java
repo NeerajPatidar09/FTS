@@ -14,12 +14,8 @@ import com.lost.fts.detection.application.RuleEvaluator;
 public class NewBeneficiaryRuleEvaluator implements RuleEvaluator {
 
     private static final String RULECODE = "NEWBENEFICIARYTRANSFER";
-
-    private static final Duration NEWBENEFICIARYWINDOW =
-            Duration.ofHours(24);
-
-    private static final BigDecimal MINIMUMAMOUNT =
-            new BigDecimal("10000.00");
+    private static final Duration NEWBENEFICIARYWINDOW = Duration.ofHours(24);
+    private static final BigDecimal MINIMUMAMOUNT = new BigDecimal("10000.00");
 
     @Override
     public String ruleCode() {
@@ -27,20 +23,15 @@ public class NewBeneficiaryRuleEvaluator implements RuleEvaluator {
     }
 
     @Override
-    public RuleEvaluationResult evaluate(
-            RuleEvaluationContext context) {
+    public RuleEvaluationResult evaluate(RuleEvaluationContext context) {
 
         BigDecimal amount = context.transaction().getAmount();
 
-        if (amount.compareTo(MINIMUMAMOUNT) < 0
-                || !context.hasNewBeneficiary(NEWBENEFICIARYWINDOW)) {
+        if (amount.compareTo(MINIMUMAMOUNT) < 0 || !context.hasNewBeneficiary(NEWBENEFICIARYWINDOW)) {
             return RuleEvaluationResult.noMatch(RULECODE);
         }
 
-        return new RuleEvaluationResult(
-                RULECODE,
-                true,
-                BigDecimal.valueOf(40),
+        return new RuleEvaluationResult(RULECODE, true, BigDecimal.valueOf(40),
                 "A qualifying transfer involves a recently created beneficiary",
                 Map.of(
                         "amount", amount,

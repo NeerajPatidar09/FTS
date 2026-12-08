@@ -13,7 +13,6 @@ public class DetectionServiceImpl implements DetectionService {
 
     public DetectionServiceImpl(List<RuleEvaluator> evaluators) {
         Set<String> ruleCodes = new HashSet<>();
-
         for (RuleEvaluator evaluator : evaluators) {
             if (!ruleCodes.add(evaluator.ruleCode())) {
                 throw new IllegalStateException("Duplicate rule code: " + evaluator.ruleCode());
@@ -24,9 +23,7 @@ public class DetectionServiceImpl implements DetectionService {
     }
 
     @Override
-    public List<RuleEvaluationResult> evaluate(
-            RuleEvaluationContext context) {
-
+    public List<RuleEvaluationResult> evaluate(RuleEvaluationContext context) {
         return evaluators.stream().map(evaluator -> evaluator.evaluate(context)).toList();
     }
 }

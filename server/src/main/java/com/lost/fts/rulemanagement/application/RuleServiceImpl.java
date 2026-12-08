@@ -31,10 +31,7 @@ public class RuleServiceImpl implements RuleService {
     private final RuleVersionRepository versionRepository;
     private final RuleMapper ruleMapper;
 
-    public RuleServiceImpl(
-            RuleRepository ruleRepository,
-            RuleVersionRepository versionRepository,
-            RuleMapper ruleMapper) {
+    public RuleServiceImpl(RuleRepository ruleRepository, RuleVersionRepository versionRepository, RuleMapper ruleMapper) {
         this.ruleRepository = ruleRepository;
         this.versionRepository = versionRepository;
         this.ruleMapper = ruleMapper;
@@ -46,9 +43,7 @@ public class RuleServiceImpl implements RuleService {
         String ruleCode = request.ruleCode().trim().toUpperCase(Locale.ROOT);
 
         if (ruleRepository.existsByRuleCode(ruleCode)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Rule code already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"Rule code already exists");
         }
 
         Instant now = Instant.now();
@@ -75,11 +70,7 @@ public class RuleServiceImpl implements RuleService {
     @Override
     @Transactional(readOnly = true)
     public RuleResponse getByRuleCode(String ruleCode) {
-        RuleEntity rule = ruleRepository.findByRuleCode(
-                ruleCode.trim().toUpperCase(Locale.ROOT))
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Rule not found"));
-
+        RuleEntity rule = ruleRepository.findByRuleCode(ruleCode.trim().toUpperCase(Locale.ROOT)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rule not found"));
         return ruleMapper.toResponse(rule);
     }
 

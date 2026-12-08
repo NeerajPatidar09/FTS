@@ -2,9 +2,7 @@ package com.lost.fts.riskassessment.application;
 
 import java.math.BigDecimal;
 import java.util.List;
-
 import org.springframework.stereotype.Component;
-
 import com.lost.fts.detection.application.RuleEvaluationResult;
 
 @Component

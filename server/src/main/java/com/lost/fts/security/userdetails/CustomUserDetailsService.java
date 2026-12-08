@@ -31,13 +31,10 @@
 //     }
 // }
 
-
-
 package com.lost.fts.security.userdetails;
 
 import com.lost.fts.user.infrastructure.persistence.User;
 import com.lost.fts.user.infrastructure.persistence.UserRepository;
-
 import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,15 +50,9 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     @Transactional(readOnly = true)
-    public UserDetails loadUserByUsername(String username)
-            throws UsernameNotFoundException {
-
-        User user = userRepository
-                .findWithRolesAndPermissionsByUsernameIgnoreCase(username)
-                .orElseThrow(() ->
-                    new UsernameNotFoundException("User not found")
-                );
-
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = userRepository.findWithRolesAndPermissionsByUsernameIgnoreCase(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         return new CustomUserDetails(user);
     }
 }

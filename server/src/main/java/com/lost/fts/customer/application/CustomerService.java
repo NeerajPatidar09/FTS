@@ -1,7 +1,5 @@
 package com.lost.fts.customer.application;
 
-import java.util.List;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -12,4 +10,5 @@ public interface CustomerService {
     CustomerResponse createCustomer(CustomerCreateRequest request);
     CustomerResponse getCustomerByRef(String customerRef);
     Page<CustomerResponse> getAllCustomers(Pageable pageable);
+    CustomerResponse getCustomerByMobileNumber(String mobileNumber);
 }

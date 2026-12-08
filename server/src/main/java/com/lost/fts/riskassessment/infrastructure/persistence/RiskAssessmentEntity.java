@@ -1,9 +1,7 @@
 package com.lost.fts.riskassessment.infrastructure.persistence;
 
 import java.time.Instant;
-
 import com.lost.fts.transaction.infrastructure.persistence.TransactionEntity;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -91,31 +89,22 @@ public class RiskAssessmentEntity {
         // Required by JPA
     }
 
-    public RiskAssessmentEntity(
-            String assessmentRef,
-            TransactionEntity transaction,
-            String sourceEventRef,
-            String engineVersion,
-            Instant startedAt) {
+    public RiskAssessmentEntity(String assessmentRef, TransactionEntity transaction, String sourceEventRef, String engineVersion, Instant startedAt) {
 
         if (assessmentRef == null || assessmentRef.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Assessment reference is required");
+            throw new IllegalArgumentException("Assessment reference is required");
         }
 
         if (transaction == null) {
-            throw new IllegalArgumentException(
-                    "Transaction is required");
+            throw new IllegalArgumentException("Transaction is required");
         }
 
         if (engineVersion == null || engineVersion.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Engine version is required");
+            throw new IllegalArgumentException("Engine version is required");
         }
 
         if (startedAt == null) {
-            throw new IllegalArgumentException(
-                    "Assessment start time is required");
+            throw new IllegalArgumentException("Assessment start time is required");
         }
 
         this.assessmentRef = assessmentRef.trim();
@@ -126,31 +115,22 @@ public class RiskAssessmentEntity {
         this.status = AssessmentStatus.PROCESSING;
     }
 
-    public void complete(
-            int riskScore,
-            RiskLevel riskLevel,
-            AssessmentOutcome outcome,
-            String summary,
-            Instant evaluatedAt) {
+    public void complete(int riskScore, RiskLevel riskLevel, AssessmentOutcome outcome, String summary, Instant evaluatedAt) {
 
         if (status != AssessmentStatus.PROCESSING) {
-            throw new IllegalStateException(
-                    "Only processing assessments can be completed");
+            throw new IllegalStateException("Only processing assessments can be completed");
         }
 
         if (riskScore < 0 || riskScore > 100) {
-            throw new IllegalArgumentException(
-                    "Risk score must be between 0 and 100");
+            throw new IllegalArgumentException("Risk score must be between 0 and 100");
         }
 
         if (riskLevel == null || outcome == null || evaluatedAt == null) {
-            throw new IllegalArgumentException(
-                    "Risk level, outcome and evaluation time are required");
+            throw new IllegalArgumentException("Risk level, outcome and evaluation time are required");
         }
 
         if (evaluatedAt.isBefore(startedAt)) {
-            throw new IllegalArgumentException(
-                    "Evaluation time cannot precede the start time");
+            throw new IllegalArgumentException("Evaluation time cannot precede the start time");
         }
 
         this.riskScore = riskScore;
@@ -164,19 +144,16 @@ public class RiskAssessmentEntity {
 
     public void markFailed(String failureCode, Instant evaluatedAt) {
         if (status != AssessmentStatus.PROCESSING) {
-            throw new IllegalStateException(
-                    "Only processing assessments can fail");
+            throw new IllegalStateException("Only processing assessments can fail");
         }
 
         if (failureCode == null || failureCode.isBlank()
                 || evaluatedAt == null) {
-            throw new IllegalArgumentException(
-                    "Failure code and evaluation time are required");
+            throw new IllegalArgumentException("Failure code and evaluation time are required");
         }
 
         if (evaluatedAt.isBefore(startedAt)) {
-            throw new IllegalArgumentException(
-                    "Evaluation time cannot precede the start time");
+            throw new IllegalArgumentException("Evaluation time cannot precede the start time");
         }
 
         this.failureCode = failureCode.trim();

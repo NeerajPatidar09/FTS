@@ -5,12 +5,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import com.lost.fts.messaging.application.ClaimedOutboxEvent;
 import com.lost.fts.messaging.application.OutboxClaimService;
 import com.lost.fts.messaging.application.OutboxResultService;
@@ -55,80 +53,33 @@ public class OutboxPublisher {
         this.sendTimeoutSeconds = sendTimeoutSeconds;
     }
 
-    @Scheduled(
-        fixedDelayString = "${app.messaging.outbox.poll-interval-ms:1000}"
-    )
+    @Scheduled(fixedDelayString = "${app.messaging.outbox.poll-interval-ms:1000}")
     public void publishPendingEvents() {
-
         Instant now = Instant.now();
-
-        List<OutboxEventEntity> pending =
-                repository
-                    .findTop100ByStatusAndNextAttemptAtLessThanEqualOrderByCreatedAtAsc(
-                            OutboxStatus.PENDING,
-                            now
-                    );
-
-        List<OutboxEventEntity> expired =
-                repository
-                    .findTop100ByStatusAndLeaseUntilLessThanEqualOrderByCreatedAtAsc(
-                            OutboxStatus.INPROGRESS,
-                            now
-                    );
-
+        List<OutboxEventEntity> pending =repository.findTop100ByStatusAndNextAttemptAtLessThanEqualOrderByCreatedAtAsc(OutboxStatus.PENDING,now);
+        List<OutboxEventEntity> expired =repository.findTop100ByStatusAndLeaseUntilLessThanEqualOrderByCreatedAtAsc(OutboxStatus.INPROGRESS,now);
         Set<Long> eventIds = new LinkedHashSet<>();
-
         pending.forEach(event -> eventIds.add(event.getId()));
         expired.forEach(event -> eventIds.add(event.getId()));
-
         for (Long eventId : eventIds) {
-            claimService.claim(
-                    eventId,
-                    workerId,
-                    Instant.now(),
-                    Instant.now().plusSeconds(leaseSeconds)
-            ).ifPresent(this::publish);
+            claimService.claim(eventId,workerId,Instant.now(),Instant.now().plusSeconds(leaseSeconds)).ifPresent(this::publish);
         }
     }
 
     private void publish(ClaimedOutboxEvent event) {
-
         try {
-            kafkaTemplate.send(
-                    event.destinationTopic(),
-                    event.eventId(),
-                    event.payload()
-            ).get(sendTimeoutSeconds, TimeUnit.SECONDS);
-
+            kafkaTemplate.send(event.destinationTopic(),event.eventId(),event.payload()).get(sendTimeoutSeconds, TimeUnit.SECONDS);
             resultService.markPublished(event.id(), workerId);
-
         } catch (InterruptedException ex) {
-
             Thread.currentThread().interrupt();
-
             recordFailure(event, "KAFKA_PUBLISH_INTERRUPTED");
-
         } catch (Exception ex) {
-
             recordFailure(event, "KAFKA_PUBLISH_FAILED");
         }
     }
 
-    private void recordFailure(
-            ClaimedOutboxEvent event,
-            String errorCode) {
-
-        long backoffSeconds = Math.min(
-                3600L,
-                30L * (1L << Math.min(event.attempts(), 7))
-        );
-
-        resultService.markFailed(
-                event.id(),
-                workerId,
-                errorCode,
-                Instant.now().plusSeconds(backoffSeconds),
-                maxAttempts
-        );
+    private void recordFailure(ClaimedOutboxEvent event,String errorCode) {
+        long backoffSeconds = Math.min(3600L,30L * (1L << Math.min(event.attempts(), 7)));
+        resultService.markFailed(event.id(),workerId,errorCode,Instant.now().plusSeconds(backoffSeconds),maxAttempts);
     }
 }

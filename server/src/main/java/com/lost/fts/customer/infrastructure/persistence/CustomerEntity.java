@@ -39,6 +39,9 @@ public class CustomerEntity {
     @Column(name = "email", nullable = false, length = 250)
     private String email;
 
+    @Column(name = "mobilenumber", nullable = false, unique = true,length = 10)
+    private String mobileNumber;
+
     @Column(name = "email_encrypted")
     private String emailEncrypted;
 
@@ -136,5 +139,13 @@ public class CustomerEntity {
         this.emailEncrypted = emailEncrypted;
     }
 
+    public String getMobileNumber() {
+        return mobileNumber;
+    }
+
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
+    }
+ 
     
 }

@@ -122,52 +122,30 @@ public class TransactionEntity {
         // Required by JPA
     }
 
-    public TransactionEntity(
-            String transactionRef,
-            AccountEntity sourceAccount,
-            AccountEntity destinationAccount,
-            BeneficiaryEntity beneficiary,
-            CustomerDeviceEntity customerDevice,
-            String sourceSystem,
-            String externalTransactionRef,
-            TransactionType transactionType,
-            TransactionChannel channel,
-            BigDecimal amount,
-            String currency,
-            String counterpartyReferenceToken,
-            String counterpartyMasked,
-            Instant occurredAt) {
+    public TransactionEntity(String transactionRef, AccountEntity sourceAccount, AccountEntity destinationAccount, BeneficiaryEntity beneficiary, CustomerDeviceEntity customerDevice, String sourceSystem, String externalTransactionRef, TransactionType transactionType, TransactionChannel channel, BigDecimal amount, String currency, String counterpartyReferenceToken, String counterpartyMasked, Instant occurredAt) {
 
         if (isBlank(transactionRef)) {
-            throw new IllegalArgumentException(
-                    "Transaction reference is required");
+            throw new IllegalArgumentException("Transaction reference is required");
         }
 
         if (sourceAccount == null && destinationAccount == null) {
-            throw new IllegalArgumentException(
-                    "At least one internal account is required");
+            throw new IllegalArgumentException("At least one internal account is required");
         }
 
         if (beneficiary != null && sourceAccount == null) {
-            throw new IllegalArgumentException(
-                    "A saved beneficiary requires a source account");
+            throw new IllegalArgumentException("A saved beneficiary requires a source account");
         }
 
         if (customerDevice != null && sourceAccount == null) {
-            throw new IllegalArgumentException(
-                    "A customer device requires a source account");
+            throw new IllegalArgumentException("A customer device requires a source account");
         }
 
         if (isBlank(sourceSystem)) {
-            throw new IllegalArgumentException(
-                    "Source system is required");
+            throw new IllegalArgumentException("Source system is required");
         }
 
-        if (transactionType == null
-                || channel == null
-                || occurredAt == null) {
-            throw new IllegalArgumentException(
-                    "Transaction type, channel and occurrence time are required");
+        if (transactionType == null || channel == null || occurredAt == null) {
+            throw new IllegalArgumentException("Transaction type, channel and occurrence time are required");
         }
 
         this.transactionRef = transactionRef.trim();
@@ -189,8 +167,7 @@ public class TransactionEntity {
 
     public void markProcessing() {
         if (status != TransactionStatus.PENDING) {
-            throw new IllegalStateException(
-                    "Only pending transactions can begin processing");
+            throw new IllegalStateException("Only pending transactions can begin processing");
         }
 
         status = TransactionStatus.PROCESSING;
